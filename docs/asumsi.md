@@ -52,3 +52,11 @@ Denda Progresif = Denda Flat + (Hari Terlambat × Tarif Harian)
 - **Alasan:** Peminjaman pertama sudah selesai ketika peminjaman kedua dimulai, sehingga aset dapat digunakan secara bergantian tanpa terjadi tumpang tindih waktu.
 - **Dampak ke kode:** Diterapkan pada method `bentrok()` di class `JadwalPeminjaman.java`.
 - **Tes yang membuktikan:** `BatasBentrokTest.java`, menguji dua peminjaman yang memiliki waktu selesai dan waktu mulai yang sama.
+
+## Status Peminjaman Pada Jadwal dan Kuota Laptop
+
+- **Pertanyaan:** Apakah peminjaman berstatus DIAJUKAN dihitung dalam kuota laptop? Apakah peminjaman berstatus DITOLAK dan DIBATALKAN masih menempati jadwal?
+- **Keputusan:** Status DIAJUKAN tidak dihitung dalam kuota laptop, tetapi tetap menempati jadwal. Status DITOLAK, DIBATALKAN, dan DIKEMBALIKAN tidak lagi menempati jadwal. Kuota laptop hanya menghitung peminjaman berstatus DISETUJUI dan DIPINJAM.
+- **Alasan:** Pengajuan yang masih menunggu keputusan perlu tetap menempati jadwal agar tidak terjadi peminjaman ganda pada waktu yang sama. Pengajuan yang ditolak, dibatalkan, atau sudah dikembalikan tidak perlu menghalangi peminjaman berikutnya. Kuota laptop hanya menghitung peminjaman yang sudah disetujui atau sedang dipinjam.
+- **Dampak ke kode:** Diterapkan pada method `bentrok()` dan `ajukan()` di class `JadwalPeminjaman.java`.
+- **Tes yang membuktikan:** `KeputusanJadwalKuotaTest.java` pada folder `mahasiswa/`, untuk menguji pengaruh status peminjaman terhadap jadwal dan kuota laptop.
